@@ -35,10 +35,12 @@ public class Main {
             line = line.toUpperCase();
             if (line.equals(word)) {
                 if (tries == 6) {
-                    IO.println("Spectacular! You got the Wordle in 1!");
+                    IO.println(WinningMessages.getRandomGuessOne());
+                    IO.println("You got the Wordle in 1!");
                     return;
                 }
-                IO.println("Congratulations! You finished with " + tries + " tries remaining!");
+                IO.println(WinningMessages.getRandomGuessGreaterOne());
+                IO.println("You finished with " + tries + " tries remaining!");
                 return;
             } else {
                 IO.println("Sorry, not it, you have " + tries + " attempts remaining");

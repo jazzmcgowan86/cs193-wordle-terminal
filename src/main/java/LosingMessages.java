@@ -13,7 +13,8 @@ public class LosingMessages {
             "MORTIS. ", "Boy, are you stupid. ", "DUTY FAILED! ", "Game Over. Unfortunately you are bankrupt. :-( ",
             "MAYBE THIS ISN'T THE GAME FOR YOU! ", "YOU FAILED LOOK SAD! ", "BAD END! ", "Christmas is RUINED! ",
             "You are UNEMPLOYED. ", "Game over Hurricanes - better luck next time! ", "Alas, your quest is over. ",
-            "Well, you can't expect to win 'em all... ", "Doom Is Victorious! ", "uwu you ded :33"
+            "Well, you can't expect to win 'em all... ", "Doom Is Victorious! ", "uwu you ded :33",
+            "FRAUD DETECTION WARNING"
     };
 
     public static String getRandom() {
