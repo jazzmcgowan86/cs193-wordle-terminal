@@ -48,3 +48,7 @@ I'm trying to solve the problem of being able to solve the daily wordle without 
 ## Author
 
 Jazmine McGowan, https://github.com/jazzmcgowan86
+
+## Video Walkthrough
+
+https://youtu.be/pC7d0aaFcQo?si=doKBVyKGnYvMncQG
