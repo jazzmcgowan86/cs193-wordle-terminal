@@ -20,7 +20,8 @@ I'm trying to solve the problem of being able to solve the daily wordle without 
 
 ## Tech Stack
 
-- **Language:** Java
+- **Language:** Java JDK 25
+  - **Dependency:** Apache Maven
 - **Libraries:** json-simple
 - **External tools:** JSON
 
@@ -29,15 +30,13 @@ I'm trying to solve the problem of being able to solve the daily wordle without 
 ```bash
  git clone https://github.com/jazzmcgowan86/cs193-wordle-terminal.git
  cd cs193-wordle-terminal
- ./install.sh
+ mvn clean install
 ```
 
 ## Usage
 
 ```bash
- ./wordleTerminal.sh ~/Documents
- javac wordleTerminal
- java wordleTerminal
+ mvn exec:java -Dexec.mainClass="Main"
 ```
 
 ## Roadmap
@@ -45,7 +44,7 @@ I'm trying to solve the problem of being able to solve the daily wordle without 
  - [ ] Making sure it’s the right length
  - [ ] Letters being colored showing which letter is correct, in the word or in the wrong spot, or not in it
  - [ ] Messages saying you win or you lose
- 
+
 ## Author
 
 Jazmine McGowan, https://github.com/jazzmcgowan86
