@@ -1,5 +1,5 @@
 import java.util.Random;
-//A storage space for messages when the player loses
+//Stores game-over messages to give players a randomized response when they lose
 //@Author Jazmine McGowan
 
 public class LosingMessages {
@@ -17,6 +17,8 @@ public class LosingMessages {
             "FRAUD DETECTION WARNING"
     };
 
+    //Grabs a random message from listOfWords so it doesn't display the same thing
+        //when the player loses
     public static String getRandom() {
         int index = random.nextInt(listOfWords.length);
         return listOfWords[index];

@@ -1,6 +1,6 @@
 import java.io.IOException;
 import java.util.Scanner;
-//main file for Wordle in Terminal
+//Main class to run Wordle in Terminal
 //@Author Jazmine McGowan
 
 public class Main {
@@ -10,15 +10,20 @@ public class Main {
     public static final String ANSI_WHITE = "\u001B[37m";
     private static String word;
 
-    //Gets user input and tells them if it's right or not for 6 attempts
+    //Lets players guess the Wordle of the day 6 times
+    //Any input length that is not 5 does not count as an attempt
     static void main(String[] args) {
         try {
+            //Retrieves official Wordle of the day from API
             WordleAPI wordleAPI = new WordleAPI();
             word = wordleAPI.getWordleOfTheDay();
         } catch (IOException e) {
+            //Stops game if the answer cannot be retrieved
             IO.println("Couldn't retrieve the Wordle of the Day");
             return;
         } catch (InterruptedException e) {
+            //Restores the interrupted status that the InterruptedException clears
+                //so the code can recognize that the thread was interrupted
             Thread.currentThread().interrupt();
             IO.println("API request was interrupted");
             return;
@@ -55,11 +60,15 @@ public class Main {
         }
     }
 
-    //Colors and reprints the characters into green, white, and yellow based on if the character matches the wordle
-    private static void printWordResult(String wordy) {
-        for (int iter = 0; iter < wordy.length(); iter++) {
-            char currentChar = wordy.charAt(iter);
-            if (currentChar == word.charAt(iter)) {
+    //Prints users guess into different colors to help players narrow down
+        //their guess
+    //Green means the letter is in a correct position
+    //Yellow means the letter is in the word but is not at the right position
+    //White means the letter isn't in the word
+    private static void printWordResult(String guess) {
+        for (int index = 0; index < guess.length(); index++) {
+            char currentChar = guess.charAt(index);
+            if (currentChar == word.charAt(index)) {
                 IO.print(ANSI_GREEN + currentChar + ANSI_RESET);
                 continue;
             }
