@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.time.Duration;
 import java.time.LocalDate;
 
-//An API that allows the program to pull the official Wordle word of the day from the NYTimes.
+//Connects to the nytimes Wordle API to retrieve the answer for the day
 //@Author Jazmine McGowan
 
 public class WordleAPI {
@@ -22,9 +22,9 @@ public class WordleAPI {
         map = new ObjectMapper();
     }
 
-    //Grabs the official word of the day from the nytimes site, throws two exceptions
-    // if either the response did not return 200 OK status, the solution was empty, or
-    // the solution isn't in the correct format
+    //Retrieves the Wordle answer from the nytimes API
+    //Throws an IOException if the request fails or response/getSolution is invalid
+    //Throws an InterruptedExceptionif the request is interrupted while waiting for the response
     public String getWordleOfTheDay() throws IOException, InterruptedException {
         LocalDate today = LocalDate.now();
         String date = today.toString();

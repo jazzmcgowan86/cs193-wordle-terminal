@@ -1,11 +1,11 @@
 import java.util.Random;
-//A storage space for messages when the player wins
+//Stores winning messages to give players a randomized response when they win
 //@Author Jazmine McGowan
 
 public class WinningMessages {
     private static final Random random = new Random();
 
-    private static final String[] listOfWordsGuessOne= {
+    private static final String[] listOfWordsForOneGuess= {
             "Flawless Victory ", "You're invincible! Or are you?", "Your the smartest person in the world!",
             "PERRRRRRRRRRRRRRFECT!", "SSS rank! Full Combo!", "GREATEST!", "PERFECT!", "TOTAL DOMINATION!",
             "YOU ARE GRAND MASTER!", "Banzai!", "Your powers are exceeding that of reason. Just what are you...?",
@@ -25,11 +25,17 @@ public class WinningMessages {
             "Of course you won. Why would you lose?"
     };
 
+    //Grabs a random message from listOfWordsForOneGuess so it doesn't display the same thing
+        //when the player wins
+    //Only called when the player guesses the right word in one guess
     public static String getRandomGuessOne() {
-        int index = random.nextInt(listOfWordsGuessOne.length);
-        return listOfWordsGuessOne[index];
+        int index = random.nextInt(listOfWordsForOneGuess.length);
+        return listOfWordsForOneGuess[index];
     }
 
+    //Grabs a random message from listOfWordsGuessGreaterOne so it doesn't display the same thing
+        //when the player wins
+    //Only called when the player guesses the right word in more than one guess
     public static String getRandomGuessGreaterOne() {
         int index = random.nextInt(listOfWordsGuessGreaterOne.length);
         return listOfWordsGuessGreaterOne[index];
